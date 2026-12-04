@@ -650,7 +650,15 @@ window.TIMELINE = {
         { id: '2026-11-23-piedmont-delay', date: '2026-11-23', tracks: ['region', 'law'],
           title: 'Piedmont Council postpones both data-center rezonings to Dec 3',
           text: 'By 3-2 the Council postpones Cloverleaf’s Project Open Sky until a Dec 3 special meeting, and by 3-2 it brings Beltline Energy’s proposal back the same day while the city attorney reviews questions about the changes the Council approved on Oct 26. Neither project has final approval.',
-          src: [['OKC Fox — Piedmont delays two data center proposals', 'https://okcfox.com/news/local/piedmont-delays-two-data-center-proposals-amid-utility-zoning-concerns-beltline-cloverleaf-project-open-sky-land-development-pud-rezoning-utilities-development']], map: [35.7476, -97.8074, 12] }
+          src: [['OKC Fox — Piedmont delays two data center proposals', 'https://okcfox.com/news/local/piedmont-delays-two-data-center-proposals-amid-utility-zoning-concerns-beltline-cloverleaf-project-open-sky-land-development-pud-rezoning-utilities-development']], map: [35.7476, -97.8074, 12] },
+        { id: '2026-02-24-lawton', date: '2026-02-24', tracks: ['region', 'law'],
+          title: 'Lawton Council passes data-center zoning rules, 5-3',
+          text: 'The ordinance amends Chapter 18 of the city code. A data center or digital-asset mining facility with a peak demand of 2 megawatts or less is a permitted use in the I-1 district (and so in I-2 to I-4), with written clearance from the local electric provider. Larger facilities are a use permitted on review in the I-4 heavy industrial district, with a public hearing before the Planning Commission and the Council and a binding site plan. The city says no application is pending.',
+          src: [['City of Lawton — Zoning updates for data centers and digital asset mining (Feb 27, 2026)', 'https://www.lawtonok.gov/m/newsflash/home/detail/173'], ['KSWO — Divided City Council passes data center zoning ordinance', 'https://www.kswo.com/2026/02/25/divided-city-council-passes-data-center-zoning-ordinance/']] },
+        { id: '2026-10-27-enid-rezoning', date: '2026-10-27', tracks: ['region', 'law'],
+          title: 'Enid City Commission passes the three Project Thunderbird rezonings, 6-1',
+          text: 'At a special meeting the Commission passes the three rezoning requests from Plainsmen Holdings, LLC; one commissioner votes no on each. Two of the three areas change from agricultural to heavy industrial and the third only partly, affecting two of the four proposed campuses.',
+          src: [['Freedom 96.9 — City Commission passes Project Thunderbird rezoning requests in special meeting', 'https://www.freedom969.com/local/city-commission-passes-project-thunderbird-rezoning-requests-in-special-meeting']] }
       ]
     }
   ]
