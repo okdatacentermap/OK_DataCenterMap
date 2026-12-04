@@ -51,8 +51,10 @@ window.PROJECTS = {
   companies: [
     { id: 'beale', name: 'Beale Infrastructure', role: 'developer', groups: ['clydesdale', 'mustang'], match: 'Beale|Bealle',
       basis: 'Beale Infrastructure lists Tulsa County (Project Clydesdale) and Claremore (Project Mustang) on its own site. Mustang’s end customer is not named.' },
-    { id: 'google', name: 'Google', role: 'operator / end customer', groups: ['clydesdale'], match: '\\bGoogle\\b|Myall',
-      basis: 'Google’s Pryor campus (permits filed by Myall, LLC), Project Clydesdale (Google named as end customer, Aug 2026) and the Stillwater campus.' },
+    { id: 'google', name: 'Google', role: 'operator / end customer', groups: ['clydesdale'], match: '\\bGoogle\\b',
+      basis: 'Google lists an operating site in Pryor and new campuses in development in Tulsa County, Muskogee County and Stillwater; news reports name it as Project Clydesdale’s end customer. The Pryor land and permits are in the name of Myall, LLC, which no record ties to Google, so they are not shown here.' },
+    { id: 'myall', name: 'Myall, LLC', role: 'permit holder, MidAmerica', groups: [], match: 'Myall',
+      basis: 'Holds the ODEQ air and stormwater permits for a data center at 4581 Webb St, MidAmerica Industrial Park; the permits do not name its owner.' },
     { id: 'meta', name: 'Meta / Atmoss LLC', role: 'operator / owner of record', groups: ['anthem'], match: '\\bMeta\\b|Atmoss',
       basis: 'Meta announced it will operate the east Tulsa data center (Project Anthem); Atmoss LLC is the owner of record of the tract.' },
     { id: 'coresci', name: 'Core Scientific', role: 'developer / operator', groups: ['coresci'], match: 'Core Scientific|CoreWeave|Polaris',
