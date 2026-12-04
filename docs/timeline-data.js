@@ -658,7 +658,11 @@ window.TIMELINE = {
         { id: '2026-10-27-enid-rezoning', date: '2026-10-27', tracks: ['region', 'law'],
           title: 'Enid City Commission passes the three Project Thunderbird rezonings, 6-1',
           text: 'At a special meeting the Commission passes the three rezoning requests from Plainsmen Holdings, LLC; one commissioner votes no on each. Two of the three areas change from agricultural to heavy industrial and the third only partly, affecting two of the four proposed campuses.',
-          src: [['Freedom 96.9 — City Commission passes Project Thunderbird rezoning requests in special meeting', 'https://www.freedom969.com/local/city-commission-passes-project-thunderbird-rezoning-requests-in-special-meeting']] }
+          src: [['Freedom 96.9 — City Commission passes Project Thunderbird rezoning requests in special meeting', 'https://www.freedom969.com/local/city-commission-passes-project-thunderbird-rezoning-requests-in-special-meeting']] },
+        { id: '2026-11-16-persica-appeal', date: '2026-11-16', tracks: ['power', 'law'],
+          title: 'Wagoner County commissioners vote 2-1 to appeal in the Persica Solar case',
+          text: 'After an executive session on Case No. CV-25-111, Persica Solar, LLC v. Board of County Commissioners (“pending litigation and remanded proceedings”), the Board votes 2-1 to instruct counsel to file an intent to appeal on behalf of Wagoner County. The minutes were approved on Nov 23. An earlier executive session on Oct 26 took no action.',
+          src: [['Wagoner County Commissioners minutes, Nov 16, 2026', 'https://wagonercounty.ok.gov/AgendaCenter/ViewFile/Minutes/_11162026-1205'], ['Wagoner County Commissioners minutes, Oct 26, 2026', 'https://wagonercounty.ok.gov/AgendaCenter/ViewFile/Minutes/_10262026-1195']] }
       ]
     }
   ]
