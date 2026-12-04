@@ -138,6 +138,9 @@
     <p class="notice">Independent compilation of public records — not official; map positions approximate. <a id="aboutLink" role="button" tabindex="0">About · Disclaimer · License</a></p>
     <p class="note">Esri imagery (Dec 2024 — before construction). Each project group: tick to show it, ▸ to open its items (all / none), ⤢ to zoom there, ▲▼ to restack, slider for opacity. “Whole site outline” merges the group’s land into one boundary.</p>
 
+    <h2>Company</h2>
+    <select id="coSel" style="width:100%;margin:2px 0 4px"><option value="">All companies</option></select>
+    <p class="note" id="coNote">Pick a developer or operator to show only the projects and map items a record, an official statement or the company itself ties to it. The timeline has the same filter (entries that mention the company).</p>
     <h2>Project groups (top of list = drawn on top)</h2>
     <label class="chk" style="font-size:13px"><input type="checkbox" id="T_opac" checked>Show opacity sliders</label>
     <div id="layers"></div>
@@ -987,7 +990,7 @@ const ORDER_KEY = 'anthem-overlay-groups-v3';
 try { const s = JSON.parse(localStorage.getItem(ORDER_KEY) || 'null'); if (s) { s.forEach(o => { const l = byId(o.id); if (!l) return;
   Object.assign(l, {on:o.on, op:o.op, rank:o.rank, open:o.open}); (l.subs || []).forEach(sb => { if (o.subs && sb.key in o.subs) sb.on = o.subs[sb.key]; }); });
   LAYERS.sort((a,b) => (a.rank ?? 99) - (b.rank ?? 99)); } } catch(e){}
-function saveLayers(){ try { localStorage.setItem(ORDER_KEY, JSON.stringify(LAYERS.map((l,i) => ({id:l.id, on:l.on, op:l.op, rank:i, open:l.open,
+function saveLayers(){ if (window.CO_ACTIVE) return; try { localStorage.setItem(ORDER_KEY, JSON.stringify(LAYERS.map((l,i) => ({id:l.id, on:l.on, op:l.op, rank:i, open:l.open,
   subs: Object.fromEntries(l.subs.map(sb => [sb.key, sb.on]))})))); } catch(e){} }
 function applyLayers(){
   LAYERS.forEach((l, i) => {
@@ -1029,6 +1032,37 @@ function renderList(){
     box.appendChild(d);
   });
 }
+// ---------- company filter (projects.js `companies`): show only the projects and items tied to one company ----------
+(() => {
+  const CO = (PROJECTS.companies || []).map(c => ({...c, re: c.match ? new RegExp(c.match, 'i') : null}));
+  const sel = document.getElementById('coSel'), note = document.getElementById('coNote'); if (!sel || !CO.length) return;
+  const intro = note.textContent;
+  CO.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.name + (c.role ? ' (' + c.role + ')' : ''); sel.appendChild(o); });
+  let saved = null; const removed = [];
+  const txt = p => [p.name, p.who, p.owner, p.project, p.siteName, p.holder].filter(Boolean).join(' ');
+  function clear(){ removed.forEach(([g, lyr]) => g.addLayer(lyr)); removed.length = 0;
+    if (saved) LAYERS.forEach(l => { const s = saved[l.id]; if (s) { l.on = s.on; l.subs.forEach((sb, k) => sb.on = s.subs[k]); } });
+    saved = null; window.CO_ACTIVE = false; }
+  sel.onchange = () => {
+    clear(); const c = CO.find(x => x.id === sel.value);
+    if (c) {
+      saved = Object.fromEntries(LAYERS.map(l => [l.id, {on:l.on, subs:l.subs.map(sb => sb.on)}])); window.CO_ACTIVE = true;
+      LAYERS.forEach(l => {
+        if ((c.groups || []).includes(l.id)) { l.on = true; return; }   // the company's own project groups keep their usual items (no hidden owner layers switched on)
+        let any = false;
+        l.subs.forEach(sb => { let kept = 0; const drop = [];
+          if (sb.grp && c.re && sb.grp.eachLayer) sb.grp.eachLayer(lyr => { const p = lyr.feature && lyr.feature.properties; if (p && c.re.test(txt(p))) kept++; else drop.push(lyr); });
+          drop.forEach(lyr => { sb.grp.removeLayer(lyr); removed.push([sb.grp, lyr]); });
+          sb.on = kept > 0; if (kept) any = true; });
+        l.on = any; });
+      note.textContent = 'Shown: ' + (c.basis || c.name);
+    } else note.textContent = intro;
+    renderList(); applyLayers();
+    if (c) { const b = L.latLngBounds([]); LAYERS.forEach(l => { if (l.on) { const bb = boundsOf(l.subs.filter(sb => sb.on && sb.key !== 'deq-local')); if (bb.isValid()) b.extend(bb); } });
+      if (b.isValid()) map.fitBounds(b, {maxZoom:14, padding:[30, 30]}); }
+    if (!c) saveLayers();
+  };
+})();
 // field-photo viewer: any link to a published field photo (card thumbnails, timeline links) opens here at ~75%
 (() => {
   const pv = document.createElement('div'); pv.id = 'pv'; pv.setAttribute('role', 'dialog'); pv.setAttribute('aria-label', 'Field photo');

@@ -42,5 +42,40 @@ window.PROJECTS = {
     { id: 'env',    name: 'Environment & permits', tracks: ['env'], match: 'ODEQ|DEQ|stormwater|air permit|PSD|emission|wetland|Army Corps|contamination' },
     { id: 'law',    name: 'Law & policy',         tracks: ['law'], match: 'moratorium|\\bHB \\d|\\bSB \\d|\\bAct\\b|lawsuit|sues|Attorney General|court|ordinance|recall|City Council|Commission|appoint|re-evaluat|notice' },
     { id: 'company', name: 'Companies & announcements', tracks: [], match: 'announce|joint venture|end customer|confirmed|acquir|\\bGoogle\\b|\\bMeta\\b|Lambda|Beale|\\bEGA\\b|Core Scientific' }
+  ],
+  // Companies: the timeline's "Companies" filter row and the map's "Company" selector.
+  //   groups  whole project groups that belong to the company; match  keyword rule (timeline text; on the map, the
+  //   name / operator / owner / project fields of items). A company is tied to a project here ONLY where a record, an
+  //   official statement or the company itself says so (`basis`, shown under the selector). Unconfirmed ties (e.g. the
+  //   end customer of Project Mustang) are NOT listed.
+  companies: [
+    { id: 'beale', name: 'Beale Infrastructure', role: 'developer', groups: ['clydesdale', 'mustang'], match: 'Beale|Bealle',
+      basis: 'Beale Infrastructure lists Tulsa County (Project Clydesdale) and Claremore (Project Mustang) on its own site. Mustang’s end customer is not named.' },
+    { id: 'google', name: 'Google', role: 'operator / end customer', groups: ['clydesdale'], match: '\\bGoogle\\b|Myall',
+      basis: 'Google’s Pryor campus (permits filed by Myall, LLC), Project Clydesdale (Google named as end customer, Aug 2026) and the Stillwater campus.' },
+    { id: 'meta', name: 'Meta / Atmoss LLC', role: 'operator / owner of record', groups: ['anthem'], match: '\\bMeta\\b|Atmoss',
+      basis: 'Meta announced it will operate the east Tulsa data center (Project Anthem); Atmoss LLC is the owner of record of the tract.' },
+    { id: 'coresci', name: 'Core Scientific', role: 'developer / operator', groups: ['coresci'], match: 'Core Scientific|CoreWeave|Polaris',
+      basis: 'Company releases: the Port of Muskogee campus (for CoreWeave) and the agreement to buy Polaris DS.' },
+    { id: 'cloverleaf', name: 'Cloverleaf Infrastructure', role: 'developer', groups: [], match: 'Cloverleaf|Cimarron (ProjectCo|DevCo)|Open Sky',
+      basis: 'Project Open Sky, Piedmont (the City posts it as the Cloverleaf PUD; applicant Cimarron ProjectCo / DevCo LLC).' },
+    { id: 'beltline', name: 'Beltline Energy / BLE Landholdings', role: 'developer', groups: [], match: 'Beltline|BLE Land',
+      basis: 'The Piedmont PUD (BLE Landholdings, LLC), the Oklahoma City Frisco Road site and Luther Horizon Technology Park (project site).' },
+    { id: 'iren', name: 'IREN', role: 'developer / operator', groups: [], match: '\\bIREN\\b|Emerald Project',
+      basis: 'IREN announced a 1.6 GW Oklahoma campus and is the applicant for Project Emerald, Pittsburg County (KJRH).' },
+    { id: 'plainsmen', name: 'Plainsmen Holdings', role: 'developer', groups: [], match: 'Plainsm[ae]n|Thunderbird',
+      basis: 'Project Thunderbird, Enid.' },
+    { id: 'acacia', name: 'Acacia House Group LLC', role: 'developer (project plan)', groups: [], match: 'Acacia House|Springboard',
+      basis: 'Named in Muskogee County’s Springboard project plan, acting for an operator the plan does not name.' },
+    { id: 'lambda', name: 'Lambda', role: 'operator', groups: [], match: '\\bLambda\\b',
+      basis: 'Announced a data center at MidAmerica Industrial Park; the exact site is not published, so nothing is shown on the map (timeline only).' },
+    { id: 'aligned', name: 'Aligned Data Centers', role: 'developer / operator', groups: [], match: '\\bAligned\\b',
+      basis: 'Land near Amber, Grady County (News 9).' },
+    { id: 'fluidstack', name: 'Fluidstack', role: 'developer / operator', groups: [], match: 'Fluidstack',
+      basis: 'Okmulgee County (news reports); the site is not mapped (timeline only).' },
+    { id: 'tierpoint', name: 'TierPoint', role: 'operator', groups: [], match: 'TierPoint', basis: 'Operating data centers in Tulsa and Oklahoma City.' },
+    { id: 'cloudburst', name: 'CloudBurst', role: 'developer / operator', groups: [], match: 'CloudBurst', basis: 'Oklahoma City campus (operator).' },
+    { id: 'opa', name: 'Oklahoma Primary Aluminum (EGA / Century Aluminum)', role: 'developer (smelter)', groups: [], match: 'Oklahoma Primary Aluminum|Century Aluminum|\\bEGA\\b',
+      basis: 'The proposed aluminum smelter at the Tulsa Port of Inola.' }
   ]
 };

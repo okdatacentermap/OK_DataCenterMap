@@ -193,7 +193,10 @@
     var rec = el('input', { type: 'checkbox' }); rec.checked = state.records !== false;
     rec.addEventListener('change', function () { state.records = rec.checked; save(); render(); });
     rowT.appendChild(el('label', { class: 'tl-rec', title: 'Entries generated from the map’s records: ODEQ permit filings, recorded deeds, Council easements' }, [rec, 'Records (' + (T.autoCount || 0) + ')']));
-    chips.appendChild(rowP); chips.appendChild(rowT);
+    var rowC = null;
+    if (DIMS.companies && DIMS.companies.length) { rowC = el('div', { class: 'tl-row' }, [el('b', { text: 'Companies' })]);
+      DIMS.companies.forEach(function (c) { nameOf['c:' + c.id] = c.name; chip('c:' + c.id, c.name, null, rowC); }); }
+    chips.appendChild(rowP); if (rowC) chips.appendChild(rowC); chips.appendChild(rowT);
   } else Object.keys(T.tracks).forEach(function (k) { chip(k, T.tracks[k], null, chips); });
   var qTimer;
   q.addEventListener('input', function () { clearTimeout(qTimer); qTimer = setTimeout(function () { state.q = q.value; save(); render(); }, 150); });
@@ -203,7 +206,8 @@
   function matches(e) {
     if (DIMS) {
       if (e.auto && state.records === false) return false;
-      var selP = [], selT = []; active.forEach(function (k) { if (k.indexOf('p:') === 0) selP.push(k.slice(2)); else if (k.indexOf('t:') === 0) selT.push(k.slice(2)); });
+      var selP = [], selT = [], selC = []; active.forEach(function (k) { if (k.indexOf('p:') === 0) selP.push(k.slice(2)); else if (k.indexOf('t:') === 0) selT.push(k.slice(2)); else if (k.indexOf('c:') === 0) selC.push(k.slice(2)); });
+      if (selC.length && !(e.companies || []).some(function (x) { return selC.indexOf(x) >= 0; })) return false;
       if (selP.length && !(e.projects || []).some(function (x) { return selP.indexOf(x) >= 0; })) return false;
       if (selT.length && !(e.topics || []).some(function (x) { return selT.indexOf(x) >= 0; })) return false;
     } else if (active.size && !e.tracks.some(function (t) { return active.has(t); })) return false;
