@@ -20,13 +20,9 @@ window.TIMELINE_UPCOMING = {
       title: 'Piedmont Council: data-center rezonings and three initiative petitions',
       text: 'The Council’s posted agenda (notice filed Nov 18) lists first readings of the planned-unit-development rezonings for Cloverleaf’s Project Open Sky (Ordinance 2026-017) and Beltline Energy’s data center (Ordinance 2026-018). After an executive session it also lists three initiative petitions: an 18-month moratorium on large-scale data centers and energy campuses (Ordinance 2026-011), a prohibition (2026-012), and a strict approval process with citizen ratification (2026-013).',
       src: [['Piedmont City Council agenda and packet, Nov 23, 2026', 'https://www.piedmont-ok.gov/AgendaCenter/ViewFile/Agenda/_11232026-623']], tracks: ['region', 'law'] },
-    { id: 'up-2026-12-02-moratorium-extension', date: '2026-12-02', time: '', where: 'Council Chamber, 175 E. 2nd St., Tulsa',
-      title: 'City Council: ordinance extending the data-center building-permit moratorium through March 31, 2027',
-      text: 'The Council’s Nov 18 agenda lists an ordinance (Emergency Clause; Councilor Bellis) extending the existing moratorium on Data Center Building Permits through March 31, 2027, preserving existing exemptions and appeals procedures, with automatic expiration. The agenda schedules it for the Public Works committee and the Council on Nov 18 and for the Council again on Dec 2.',
-      src: [['City Council agenda, Nov 18, 2026 (item 6.m)', 'official/CityCouncil/2026-11-18_CC_Regular-5PM-Agenda.pdf']], tracks: ['anthem'] },
-    { id: 'up-2026-12-31-moratorium-end', date: '2026-12-31', time: '',
-      title: 'Council moratorium on new data centers is scheduled to run through this date',
-      text: 'The Council’s March 25, 2026 moratorium (Ord. 25764) is “effective through December 31, 2026”, per the Planning Office’s Nov 4 work-session agenda; Anthem phase 1 and one additional data center are exempt. An ordinance extending it through March 31, 2027 is on the Council’s Nov 18 agenda and set again for Dec 2.',
-      src: [['Planning Commission work session agenda, Nov 4, 2026', 'official/TMAPC/2026-11-04_TMAPC_Work-Session-Agenda_ZCA-41-data-centers.pdf'], 'moratorium'], tracks: ['anthem'] }
+    { id: 'up-2027-03-31-moratorium-end', date: '2027-03-31', time: '',
+      title: 'Council moratorium on new data centers is set to end on this date',
+      text: 'On Dec 2, 2026 the Council extended the March 25, 2026 moratorium (Ord. 25764) through March 31, 2027, preserving existing exemptions and appeals procedures with automatic expiration. The Tulsa Flyer reports it ends sooner if the new data-center zoning rules are officially adopted first.',
+      src: [['Tulsa City Council agenda, Dec 2, 2026 (item 7.d)', 'official/CityCouncil/2026-12-02_CC_Regular-5PM-Agenda.pdf'], ['KJRH — Council extends the moratorium', 'https://www.kjrh.com/news/local-news/council-extends-data-center-moratorium-oks-ordinance-that-would-effectively-close-tulsa-petland']], tracks: ['anthem'] }
   ]
 };

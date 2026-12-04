@@ -10,7 +10,7 @@
 //   projects  optional list of project ids when the text does not name the project; otherwise filed by keywords
 //   topics    optional list of topic ids; otherwise filed by tracks + keywords
 window.TIMELINE = {
-  updated: '2026-11-14',
+  updated: '2026-12-03',
   tracks: {
     anthem: 'Project Anthem',
     mpd: 'MPD-6 / Fair Oaks',
@@ -622,7 +622,15 @@ window.TIMELINE = {
         { id: '2026-08-28-mustang-next-phase', date: '2026-08-28', tracks: ['region', 'money'],
           title: 'Claremore says Project Mustang moves to its next phase after the property sale closes',
           text: 'The city says the property transaction has closed and the agreements on development and public revenue are final. It cites about $180.5 million in payments in lieu of tax over the 25-year term (about $172.5 million through the tax increment district, including $100 million to Sequoyah Public Schools), a $5 million community fund, $3.1 million in infrastructure deposits, a $21.552 million letter of credit and a five-to-seven-year construction period, with permitting and regulatory review still ahead. The city also states that the owner, developer and eventual end customer is “a domestically owned, publicly traded company”; it does not name the company.',
-          src: [['OKC Fox — Claremore says the project is moving to its next phase', 'https://okcfox.com/news/local/claremore-says-data-center-project-moving-to-next-phase-finalizes-revenue-commitments-08-29-2026'], ['City of Claremore — Project Mustang FAQ', 'https://claremore.com/project-mustang-faq/']] }
+          src: [['OKC Fox — Claremore says the project is moving to its next phase', 'https://okcfox.com/news/local/claremore-says-data-center-project-moving-to-next-phase-finalizes-revenue-commitments-08-29-2026'], ['City of Claremore — Project Mustang FAQ', 'https://claremore.com/project-mustang-faq/']] },
+        { id: '2026-11-24-zca41-staff-report', date: '2026-11-24', tracks: ['anthem', 'law'],
+          title: 'Planning Office posts the staff report on the proposed data-center zoning rules (ZCA-41)',
+          text: 'Staff recommend approval with alternative language. The proposal defines small (up to 20,000 sq ft), medium (20,000–100,000) and large (over 100,000) data centers, allows large ones in the IM and IH industrial districts, and requires a 500-foot landscape buffer and a 1,500-foot setback from residential and agricultural districts. The alternatives add trees in the buffer, special-exception approval for small data centers downtown, and lower parking ratios. The Planning Commission’s agenda lists it for Dec 2.',
+          src: [['Staff report, ZCA-41 (Dec 2, 2026)', 'https://tulsaplanning.org/pc/agendas/exhibits/ZCA-41-Staff-Report.pdf'], ['Planning Commission agenda, Dec 2, 2026', 'https://tulsaplanning.org/pc/agendas/2026-12-02-Agenda-Packet.pdf']] },
+        { id: '2026-12-02-moratorium-extended', date: '2026-12-02', tracks: ['anthem', 'law'],
+          title: 'Tulsa Council extends the data-center moratorium through March 31, 2027, unanimously',
+          text: 'The ordinance extends the moratorium on data-center building permits, preserving existing exemptions and appeals procedures and providing for automatic expiration; the posted agenda lists it as an emergency-clause ordinance, sponsored by Councilor Bellis, under second reading. The Tulsa Flyer reports the pause ends when the new zoning rules are officially adopted or on March 31, whichever comes first, and quotes the planning director saying the zoning amendments’ second reading would not come before January, with the rules taking effect 30 days after the mayor signs and the ordinance is published.',
+          src: [['Tulsa City Council agenda, Dec 2, 2026 (item 7.d)', 'official/CityCouncil/2026-12-02_CC_Regular-5PM-Agenda.pdf'], ['KJRH — Council extends the moratorium', 'https://www.kjrh.com/news/local-news/council-extends-data-center-moratorium-oks-ordinance-that-would-effectively-close-tulsa-petland'], ['News On 6 — Tulsa City Council extends the moratorium', 'https://www.newson6.com/tulsa-oklahoma-news/tulsa-data-center-moratorium-retail-pet-sale-ban'], ['Tulsa Flyer — moratorium extension', 'https://tulsaflyer.org/2026/12/02/government/post/tulsa-data-center-moratorium-likely-extension-through-2027/']] }
       ]
     }
   ]
