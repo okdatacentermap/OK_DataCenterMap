@@ -774,7 +774,9 @@ LAYERS.forEach(g => {
       (proj === 'local' ? ' — other construction within 5 mi of Anthem' : nProj > 1 ? ' — ' + esc(proj) : '') + ' (' + feats.length + ')', grp:L.geoJSON(data, pOpts(g.id))});
     PSUBS.push({gid:g.id, sub:sb, data}); });
   mine.filter(f => !/^deq/.test(f.properties.cat)).forEach(f => { const p = f.properties;
-    const sb = addSub(g.id, {key:(p.id || '') + '|' + p.name, permit:true, label:swatch(PCAT[p.cat].c, true) + esc(p.name) + (p.id ? ' (' + esc(p.id) + ')' : ''), grp:L.geoJSON(f, pOpts(g.id))});
+    // Anthem T-lines start hidden; the key suffix makes older saved settings ignore their stored "on"
+    const off = g.id === 'anthem' && /T-line/.test(p.name);
+    const sb = addSub(g.id, {key:(p.id || '') + '|' + p.name + (off ? '#off1' : ''), on:!off, permit:true, label:swatch(PCAT[p.cat].c, true) + esc(p.name) + (p.id ? ' (' + esc(p.id) + ')' : ''), grp:L.geoJSON(f, pOpts(g.id))});
     PSUBS.push({gid:g.id, sub:sb, data:f}); });
 });
 document.querySelectorAll('#pfilt input').forEach(i => i.onchange = () => { PSUBS.forEach(ps => { ps.sub.grp.clearLayers(); ps.sub.grp.addData(ps.data); }); relabel(); });
