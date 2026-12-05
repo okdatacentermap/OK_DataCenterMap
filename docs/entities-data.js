@@ -137,7 +137,7 @@ window.ENTITIES = {
         ['Power', 'Up to 3.3 GW of on-site generation', 'S', [['Enid News & Eagle — Enid natives announce data center, power project (2026-09-08)', 'https://www.enidnews.com/news/local_news/enid-natives-announce-local-data-center-power-generation-project/article_0465bc43-e183-4d3a-b602-9afd55ff300e.html']]],
         ['Water', 'Raw water from the new Kaw Lake pipeline; closed-loop cooling', 'S', [['Enid News & Eagle — Enid natives announce data center, power project (2026-09-08)', 'https://www.enidnews.com/news/local_news/enid-natives-announce-local-data-center-power-generation-project/article_0465bc43-e183-4d3a-b602-9afd55ff300e.html']]]
       ] },
-    { id: 'opensky', name: 'Project Open Sky (Cloverleaf)', place: 'Piedmont, Canadian County', sw: 'cloverleaf', status: 'Second reading set for 2026-12-03',
+    { id: 'opensky', name: 'Project Open Sky (Cloverleaf)', place: 'Piedmont, Canadian County', sw: 'cloverleaf', status: 'Rezoning approved 2026-12-03 (second reading); agreements pending',
       tags: [['Cloverleaf Infrastructure', 'developer', 'P'], ['Cimarron ProjectCo LLC', 'entity of record', 'P'], ['Cimarron DevCo LLC', 'entity of record', 'P']], map: { items: 'Cloverleaf|Open Sky', sw: 'cloverleaf' }, match: 'Cloverleaf|Open Sky|Cimarron ProjectCo',
       rows: [
         ['Developer', 'Cloverleaf Infrastructure (the City posts it as the Cloverleaf data center project)', 'P', ['pied_portal']],
@@ -147,7 +147,7 @@ window.ENTITIES = {
         ['Water', 'City water capped at 75,000 gallons a day; no wells', 'P', ['pied_open']],
         ['Power (MW)', 'Not stated in a primary source used here', 'U', []]
       ] },
-    { id: 'blepiedmont', name: 'Beltline Energy, BLE Landholdings PUD', place: 'Piedmont, Kingfisher County', sw: 'ble-piedmont', status: 'Second reading set for 2026-12-03',
+    { id: 'blepiedmont', name: 'Beltline Energy, BLE Landholdings PUD', place: 'Piedmont, Kingfisher County', sw: 'ble-piedmont', status: 'Rezoning approved 2026-12-03 (second reading); agreements pending',
       tags: [['Beltline Energy', 'developer', 'P'], ['BLE Landholdings, LLC', 'entity of record', 'P']], map: { sw: 'ble-piedmont' }, match: 'BLE Landholdings|Beltline.*Piedmont|Piedmont.*Beltline',
       rows: [
         ['Developer', 'Beltline Energy (BLE Landholdings, LLC)', 'P', ['pied_portal']],
