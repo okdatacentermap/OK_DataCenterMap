@@ -11,8 +11,17 @@
   var G = PR.groups, TP = PR.topics;
   var rx = function (s) { return s ? new RegExp(s, 'i') : null; };
   G.forEach(function (g) { g.re = rx(g.match); }); TP.forEach(function (t) { t.re = rx(t.match); });
-  var CO = PR.companies || []; CO.forEach(function (c) { c.re = rx(c.match); });
-  function companiesFor(text, projects) { return CO.filter(function (c) { return (c.re && c.re.test(text)) || (c.groups || []).some(function (g) { return (projects || []).indexOf(g) >= 0; }); }).map(function (c) { return c.id; }); }
+  // company / entity tags (entities-data.js, index built by the page): an entry gets every tag of a site it belongs to
+  var IX = window.ENTITY_INDEX;
+  function tagsFor(text, projects) {
+    if (!IX) return [];
+    var out = [];
+    IX.sites.forEach(function (s) {
+      var inSite = (s.map.groups || []).some(function (g) { return (projects || []).indexOf(g) >= 0; }) || (s.re && s.re.test(text));
+      if (inSite) s.tags.forEach(function (tg) { var k = IX.key(tg[0]); if (k && out.indexOf(k) < 0) out.push(k); });
+    });
+    return out;
+  }
   var uniq = function (a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); };
 
   function projectsFor(text, tracks) {
@@ -35,7 +44,7 @@
     var text = e.title + ' ' + (e.text || '');
     e.projects = e.projects || projectsFor(text, e.tracks);
     e.topics = e.topics || topicsFor(text, e.tracks);
-    e.companies = e.companies || companiesFor(text, e.projects);
+    e.tags = e.tags || tagsFor(text, e.projects);
     curated.push(e);
   }); });
   var cited = curated.map(function (e) { return JSON.stringify(e.src || []) + ' ' + e.title + ' ' + (e.text || ''); }).join('\n');
@@ -49,7 +58,7 @@
   var centre = function (geom) { var xs = [], ys = [];
     (function walk(c) { if (typeof c[0] === 'number') { xs.push(c[0]); ys.push(c[1]); } else c.forEach(walk); })(geom.coordinates);
     return [(Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2, (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2]; };
-  var add = function (e) { e.auto = true; e.projects = e.projects || projectsFor(e.title + ' ' + (e.text || ''), []); e.topics = e.topics || topicsFor(e.title + ' ' + (e.text || ''), []); e.companies = e.companies || companiesFor(e.title + ' ' + (e.text || ''), e.projects); auto.push(e); };
+  var add = function (e) { e.auto = true; e.projects = e.projects || projectsFor(e.title + ' ' + (e.text || ''), []); e.topics = e.topics || topicsFor(e.title + ' ' + (e.text || ''), []); e.tags = e.tags || tagsFor(e.title + ' ' + (e.text || ''), e.projects); auto.push(e); };
 
   // ODEQ stormwater permits (data-center, industrial and Anthem items; the ~50 unrelated local permits are left out)
   if (typeof PERMITS !== 'undefined') PERMITS.features.forEach(function (f) { var p = f.properties, d = iso(p.date || '');
@@ -96,7 +105,9 @@
   T.dims = {
     projects: G.map(function (g) { return { id: g.id, name: g.name.replace(/ — .*$/, ''), color: g.color }; }),
     topics: TP.map(function (t) { return { id: t.id, name: t.name }; }),
-    companies: CO.map(function (c) { return { id: c.id, name: c.name }; })
+    names: (function () { if (!IX) return []; var cnt = {}; curated.concat(auto).forEach(function (e) { (e.tags || []).forEach(function (k) { cnt[k] = (cnt[k] || 0) + 1; }); });
+      return Object.keys(IX.names).filter(function (k) { return cnt[k]; }).map(function (k) { return { key: k, name: IX.names[k].name, count: cnt[k] }; })
+        .sort(function (a, b) { return a.name.localeCompare(b.name); }); })()
   };
   T.autoCount = auto.length;
 })();

@@ -110,6 +110,7 @@
     '.tl-tag.p{color:#000}',
     '.tl-row{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}',
     '.tl-row b{font:600 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#6b6a65;min-width:58px}',
+    '.tl-csel{font:12px system-ui,sans-serif;padding:2px 4px;max-width:100%}',
     '.tl-chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}',
     '.tl-rec{font:12px system-ui,sans-serif;color:#555;display:flex;gap:5px;align-items:center;margin-left:auto}',
     '.tl-ev.tl-auto h5{font-weight:600}',
@@ -194,8 +195,17 @@
     rec.addEventListener('change', function () { state.records = rec.checked; save(); render(); });
     rowT.appendChild(el('label', { class: 'tl-rec', title: 'Entries generated from the map’s records: ODEQ permit filings, recorded deeds, Council easements' }, [rec, 'Records (' + (T.autoCount || 0) + ')']));
     var rowC = null;
-    if (DIMS.companies && DIMS.companies.length) { rowC = el('div', { class: 'tl-row' }, [el('b', { text: 'Companies' })]);
-      DIMS.companies.forEach(function (c) { nameOf['c:' + c.id] = c.name; chip('c:' + c.id, c.name, null, rowC); }); }
+    if (DIMS.names && DIMS.names.length) {   // one dropdown: any operator, developer, entity of record or builder
+      var csel = el('select', { class: 'tl-csel', 'aria-label': 'Company or entity' }, [el('option', { value: '', text: 'All companies and entities' })]);
+      DIMS.names.forEach(function (n) { nameOf['n:' + n.key] = n.name; csel.appendChild(el('option', { value: n.key, text: n.name + ' (' + n.count + ')' })); });
+      var curN = Array.from(active).filter(function (k) { return k.indexOf('n:') === 0; })[0]; if (curN) csel.value = curN.slice(2);
+      csel.addEventListener('change', function () {
+        Array.from(active).forEach(function (k) { if (k.indexOf('n:') === 0) active.delete(k); });
+        if (csel.value) active.add('n:' + csel.value);
+        state.tracks = Array.from(active); save(); render(); paintF();
+      });
+      rowC = el('div', { class: 'tl-row' }, [el('b', { text: 'Company / entity' }), csel]);
+    }
     chips.appendChild(rowP); if (rowC) chips.appendChild(rowC); chips.appendChild(rowT);
   } else Object.keys(T.tracks).forEach(function (k) { chip(k, T.tracks[k], null, chips); });
   var qTimer;
@@ -206,8 +216,8 @@
   function matches(e) {
     if (DIMS) {
       if (e.auto && state.records === false) return false;
-      var selP = [], selT = [], selC = []; active.forEach(function (k) { if (k.indexOf('p:') === 0) selP.push(k.slice(2)); else if (k.indexOf('t:') === 0) selT.push(k.slice(2)); else if (k.indexOf('c:') === 0) selC.push(k.slice(2)); });
-      if (selC.length && !(e.companies || []).some(function (x) { return selC.indexOf(x) >= 0; })) return false;
+      var selP = [], selT = [], selN = []; active.forEach(function (k) { if (k.indexOf('p:') === 0) selP.push(k.slice(2)); else if (k.indexOf('t:') === 0) selT.push(k.slice(2)); else if (k.indexOf('n:') === 0) selN.push(k.slice(2)); });
+      if (selN.length && !(e.tags || []).some(function (x) { return selN.indexOf(x) >= 0; })) return false;
       if (selP.length && !(e.projects || []).some(function (x) { return selP.indexOf(x) >= 0; })) return false;
       if (selT.length && !(e.topics || []).some(function (x) { return selT.indexOf(x) >= 0; })) return false;
     } else if (active.size && !e.tracks.some(function (t) { return active.has(t); })) return false;

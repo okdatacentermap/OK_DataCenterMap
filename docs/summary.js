@@ -4,7 +4,7 @@
 // Load after timeline.js (it adds its button to the timeline's Map | Timeline switch).
 (function () {
   'use strict';
-  var E = window.ENTITIES;
+  var E = window.ENTITIES, IX = window.ENTITY_INDEX;
   if (!E || typeof map === 'undefined') return;
   var SW = (typeof DCSW !== 'undefined' && DCSW && DCSW.features) ? DCSW.features.map(function (f) { return f.properties; }) : [];
   var FS = (typeof FACTS !== 'undefined' && FACTS && FACTS.sources) ? FACTS.sources : {};
@@ -33,13 +33,14 @@
     '.sm-t td:first-child{width:22%;color:#444;font-weight:600}.sm-t td.sm-bc{width:1%}',
     '.sm-src{font-size:11px;color:#555}.sm-src a{margin-right:8px;color:#2a5d8f}',
     '.sm-row-U td{color:#666}',
+    '.sm-tags{margin:2px 0 6px}.sm-tag{display:inline-block;background:#f0efe9;border-radius:10px;padding:1px 8px;margin:2px 4px 2px 0;font-size:12px}.sm-tag i{color:#666;font-style:normal}',
     '.sm-wrap{overflow-x:auto}',
     '@media (max-width:700px){.sm-t td:first-child{width:auto}.sm-t td,.sm-t th{display:block;border:0;padding:2px 4px}.sm-t tr{display:block;border-top:1px solid #eee;padding:4px 0}}'
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   // ---------- at a glance (counted from the data on this page) ----------
-  var S = E.sites, rowOf = function (s, re) { return (s.rows || []).filter(function (r) { return re.test(r[0]); })[0]; };
+  var ALL = IX ? IX.sites : E.sites, S = ALL.filter(function (s) { return !s.auto; }), rowOf = function (s, re) { return (s.rows || []).filter(function (r) { return re.test(r[0]); })[0]; };
   var opP = 0, opS = 0, opU = 0, powP = 0, mwP = 0, waterKnown = 0;
   S.forEach(function (s) {
     var op = rowOf(s, /^(Operator|Applicant)/); if (op) { if (op[2] === 'P') opP++; else if (op[2] === 'S') opS++; else opU++; }
@@ -57,6 +58,7 @@
     [powP, 'with the utility named in a primary source'],
     [mwP, 'with a megawatt figure from a primary source'],
     [waterKnown, 'with a water or cooling statement'],
+    [IX ? Object.keys(IX.names).length : 0, 'companies and entities tagged (operators, developers, entities of record, builders)'],
     [SW.length, 'sites in the statewide inventory (' + Object.keys(swBy).map(function (k) { return swBy[k] + ' ' + (stName[k] || k); }).join(', ') + ')']
   ];
 
@@ -64,9 +66,10 @@
   var html = [];
   html.push('<p class="sm-legend">Each value is marked by its source: ' + badge('P') + ' <span>' + esc(E.levels.P) + '</span>' + badge('S') + ' <span>' + esc(E.levels.S) + '</span>' + badge('U') + ' <span>' + esc(E.levels.U) + '</span><br>Figures that only trackers, blogs or tips give are not used, not even as “unconfirmed”.</p>');
   html.push('<h3>Oklahoma at a glance</h3><div class="sm-glance">' + glance.map(function (g) { return '<div class="sm-k"><b>' + g[0] + '</b><span>' + esc(g[1]) + '</span></div>'; }).join('') + '</div>');
-  html.push('<h3>Major projects</h3>');
-  S.forEach(function (s) {
-    html.push('<div class="sm-card" id="sm-' + esc(s.id) + '"><h4>' + esc(s.name) + '</h4><div class="sm-meta">' + esc(s.place) + ' · ' + esc(s.status) + '</div><table class="sm-t">' +
+  html.push('<h3>Projects and sites (' + ALL.length + ')</h3><p class="sm-legend">' + S.length + ' tracked in detail, then the other sites of the statewide inventory. Tags are the names the map’s Company / entity filter and the timeline use.</p>');
+  ALL.forEach(function (s) {
+    html.push('<div class="sm-card" id="sm-' + esc(s.id) + '"><h4>' + esc(s.name) + '</h4><div class="sm-meta">' + esc(s.place) + ' · ' + esc(s.status) + '</div>' +
+      (s.tags && s.tags.length ? '<div class="sm-tags">' + s.tags.map(function (t) { return '<span class="sm-tag">' + esc(t[0]) + ' <i>' + esc(t[1]) + '</i> ' + badge(t[2]) + '</span>'; }).join('') + '</div>' : '') + '<table class="sm-t">' +
       s.rows.map(function (r) { return '<tr class="sm-row-' + r[2] + '"><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + (r[3] && r[3].length ? '<div class="sm-src">' + r[3].map(link).join('') + '</div>' : '') + '</td><td class="sm-bc">' + badge(r[2]) + '</td></tr>'; }).join('') +
       '</table></div>');
   });
@@ -77,15 +80,6 @@
   E.entities.forEach(function (e) { if (e[4] === 'U') unk.push([e[2], 'Who stands behind ' + e[1], e[3]]); });
   html.push('<h3>Unknown or not public (' + unk.length + ')</h3><div class="sm-wrap"><table class="sm-t"><tr><th>Project</th><th>Item</th><th>Status</th></tr>' +
     unk.map(function (u) { return '<tr class="sm-row-U"><td>' + esc(u[0]) + '</td><td>' + esc(u[1]) + '</td><td>' + esc(u[2]) + '</td></tr>'; }).join('') + '</table></div>');
-  // other sites of the statewide inventory (those not covered above); basis of the lead fact from its own wording
-  var covered = {}; S.forEach(function (s) { if (s.sw) covered[s.sw] = 1; });
-  var basisOf = function (t) { return /\((operator|company|project site|City of|County)|ODEQ|Secretary of State/i.test(t) ? 'P' : /news list|News 9|KJRH|KOKH|OKC Fox|Enid News|Energy Today|Tulsa Flyer|Freedom|KSWO|Public Radio|KRMG|News On 6/i.test(t) ? 'S' : 'U'; };
-  var other = SW.filter(function (p) { return !covered[p.id]; });
-  html.push('<h3>Other sites in the statewide inventory (' + other.length + ')</h3><div class="sm-wrap"><table class="sm-t"><tr><th>Site</th><th>Operator / developer</th><th>Status</th><th>Lead fact</th><th></th></tr>' +
-    other.map(function (p) { var f = (p.facts || [])[0] || {}, b = f.f ? basisOf(f.f) : 'U';
-      return '<tr class="sm-row-' + b + '"><td>' + esc(p.name) + '<div class="sm-src">' + esc(p.place || '') + (p.mw ? ' · ' + esc(p.mw) : '') + '</div></td><td>' + esc(p.who) + '</td><td>' + esc(stName[p.status] || p.status) + '</td><td>' + esc(f.f || 'No fact recorded') +
-        ((f.links || []).length ? '<div class="sm-src">' + f.links.map(function (l) { return link(l); }).join('') + '</div>' : '') + '</td><td class="sm-bc">' + badge(b) + '</td></tr>'; }).join('') + '</table></div>');
-
   // ---------- overlay + switch button ----------
   var container = map.getContainer();
   var ov = document.createElement('div'); ov.className = 'sm-ov'; ov.setAttribute('role', 'region'); ov.setAttribute('aria-label', 'Summary');
