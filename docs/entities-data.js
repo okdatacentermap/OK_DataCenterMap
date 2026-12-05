@@ -71,7 +71,8 @@ window.ENTITIES = {
         ['Entity of record', 'Horizon Development LLC (bought the land on Jul 2, 2026, after Project Spring LLC)', 'S', [['KRMG — Project Spring one step closer (2026-08-20)', 'https://krmg.com/2026/08/20/project-spring-is-one-step-closer-for-sand-springs-after-judges-dismissal/']]],
         ['Acreage', 'About 827 acres', 'P', ['spring_site']],
         ['Power (MW)', 'Not public', 'U', []],
-        ['Water', 'Not stated in the sources used here', 'U', []]
+        ['Water', 'Not stated in the sources used here', 'U', []],
+        ['Litigation', 'Protect Sand Springs Alliance annexation suit pending in Tulsa County (AG moved to intervene, Oct 2026); a separate rezoning suit; Council executive session on CV-26-439 and CV-26-509 (2026-10-26)', 'S', [['News 9 — Oklahoma AG joins Sand Springs annexation lawsuit', 'https://www.news9.com/data-centers-in-oklahoma/oklahoma-attorney-sand-springs-annexation-lawsuit'], ['Sand Springs City Council minutes, Oct 26, 2026', 'https://www.sandspringsok.gov/AgendaCenter/ViewFile/Minutes/_10262026-2438']]]
       ] },
     { id: 'pryor', name: 'Google, Pryor (MidAmerica Industrial Park)', place: 'Pryor, Mayes County', group: 'maip', status: 'Operating',
       tags: [['Google', 'operator', 'P'], ['Myall, LLC', 'entity of record', 'P']], map: { items: 'Myall', permits: ['Myall, LLC data center (MidAmerica)'] }, match: 'Pryor|Myall|Mayes County',
