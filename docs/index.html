@@ -8,6 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="projects.js"></script>
 <script src="entities-data.js"></script>
+<script src="state-borders.js"></script>
 <script>
 // side panel starts collapsed on phones; on larger screens it keeps the viewer's last choice (set before first paint)
 (function () { var h = innerWidth <= 700; try { if (!h) h = localStorage.getItem('okdc-side-hidden') === '1'; } catch (e) {} if (h) document.documentElement.classList.add('side-hidden'); })();
@@ -152,6 +153,7 @@
     <label class="chk"><input type="checkbox" id="T_acres" checked>Acreage</label>
     <label class="chk"><input type="checkbox" id="T_bldg" checked>Buildings (B1–B4, switching station)</label>
     <label class="chk"><input type="checkbox" id="T_permit" checked>Permits &amp; project names</label>
+    <label class="chk"><input type="checkbox" id="T_state" checked>State lines (Oklahoma and neighbours; U.S. Census Bureau)</label>
     <p class="note">Tract labels show from zoom 14. Owners and acres: Wagoner County parcel data from the City’s map layer (its age is not stated; the Assessor’s record site showed “data last updated 09/22/2026” when read), so confirm current ownership with the Assessor. MPD-6 shading is clipped to the zoning boundary, so outparcels (e.g. the ranch HQ at 31st × S 225th) stay unshaded even where the County parcel covers them.</p>
 
     <h2>Permits &amp; projects</h2>
@@ -536,6 +538,12 @@ LAYERS.forEach(l => { Object.assign(l, {on:true, op:1, subs:[]}); l.panes = (l.p
 const P = gid => 'g_' + gid;                     // a group's main vector pane
 const SHOW = {rend:true, sheet:false};          // image items (renderings, site-plan sheet) are panes, not vector layers
 const lblPane = map.createPane('p_lbl'); lblPane.style.zIndex = 640;   // above all layers, below Leaflet's hover tooltips (650)
+// ---------- state lines (state-borders.js, U.S. Census Bureau TIGERweb): under the project layers, not clickable ----------
+const statePane = map.createPane('p_state'); statePane.style.zIndex = 350; statePane.style.pointerEvents = 'none';
+const stateLines = window.STATE_BORDERS ? L.layerGroup([
+  L.geoJSON(STATE_BORDERS, {pane:'p_state', interactive:false, style:{color:'#000', weight:5, opacity:.45}}),
+  L.geoJSON(STATE_BORDERS, {pane:'p_state', interactive:false, style:f => ({color:f.properties.st === 'OK' ? '#fff' : '#d9d9d9', weight:f.properties.st === 'OK' ? 2.5 : 1.5, opacity:.9, dashArray:f.properties.st === 'OK' ? null : '6 5'})})
+]).addTo(map) : null;
 // One SVG renderer per pane, shared by every layer drawn there. A new renderer per layer made 133 screen-sized SVG
 // layers; on a 3× iPhone each needs ~9 MB of graphics memory and every pan redraws them all, which killed the tab.
 const RENDERERS = {};
@@ -884,6 +892,7 @@ function relabel(){
   declutter();
 }
 ['T_name','T_owner','T_acres','T_bldg','T_permit'].forEach(id => document.getElementById(id).onchange = relabel);
+if (stateLines) document.getElementById('T_state').onchange = e => e.target.checked ? stateLines.addTo(map) : map.removeLayer(stateLines);
 
 // ---------- projective warp via CSS matrix3d ----------
 function adj(m){return [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]];}
