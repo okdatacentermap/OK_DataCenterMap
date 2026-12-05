@@ -198,6 +198,14 @@ window.ENTITIES = {
         ['Power', '600 MW of new solar under NextEra agreements (Rush Springs Solar, Stephens County; High Spring Solar, Muskogee County)', 'P', [['Port Muskogee — Google announces two campuses', 'https://www.portmuskogee.com/google-announces-two-data-center-campuses-in-muskogee-county-oklahoma_news/']]],
         ['Mapped project', 'No record read ties Google to the Springboard or Scissortail projects', 'U', []]
       ] },
+    { id: 'rockcreek', name: 'Rock Creek Data LLC, Mayes County', place: 'Mayes County, Sec 36 T23N R19E', sw: 'rockcreek', status: 'Road-use agreement on the county agenda 2026-11-23 (outcome not yet in minutes)',
+      tags: [['Rock Creek Data LLC', 'entity of record', 'P']], map: { sw: 'rockcreek' }, match: 'Rock Creek Data',
+      rows: [
+        ['Entity of record', 'Rock Creek Data LLC (party to the proposed county road-use agreement)', 'P', [['Mayes County Board of County Commissioners agenda, Nov 23, 2026 (item 18)', 'https://mayes.okcounties.org/file/meetings/agenda_11-23-26_2411.pdf']]],
+        ['Location', 'Section 36, Township 23 North, Range 19 East, Mayes County', 'P', [['Mayes County Board of County Commissioners agenda, Nov 23, 2026 (item 18)', 'https://mayes.okcounties.org/file/meetings/agenda_11-23-26_2411.pdf']]],
+        ['Operator / end customer', 'Not named', 'U', []],
+        ['Power (MW)', 'Not stated in a primary source used here', 'U', []]
+      ] },
     { id: 'hostdigital', name: 'Host Digital, 43 MW data center', place: 'Northeast Oklahoma (city not named)', status: 'Lease signed 2026-08-31; delivery in the first half of 2027',
       tags: [['Host Digital', 'developer', 'P'], ['Healthy Choice Wellness Corp', 'parent', 'P']], map: {}, match: 'Host Digital',
       rows: [
