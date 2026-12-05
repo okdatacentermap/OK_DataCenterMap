@@ -130,7 +130,7 @@ window.ENTITIES = {
         ['Jobs', '100 permanent jobs (IREN, as reported)', 'S', [['KJRH — Commissioners put brakes on incentives for hyperscale data center (2026-06-22)', 'https://www.kjrh.com/news/local-news/commissioners-put-brakes-on-incentives-for-hyperscale-data-center']]]
       ] },
     { id: 'thunderbird', name: 'Project Thunderbird', place: 'Enid, Garfield County', sw: 'thunderbird', status: 'Three rezonings passed 2026-10-27 (6-1)',
-      tags: [['Plainsmen Holdings, LLC', 'developer', 'S']], map: { sw: 'thunderbird' }, match: 'Thunderbird|Plainsm[ae]n',
+      tags: [['Plainsmen Holdings, LLC', 'developer; owners’ agent on the annexation petition', 'P'], ['Pollard Farm Land LLC', 'landowner, annexation petitioner', 'P']], map: { sw: 'thunderbird' }, match: 'Thunderbird|Plainsm[ae]n',
       rows: [
         ['Developer', 'Plainsmen Holdings, LLC', 'S', [['Freedom 96.9 — City Commission passes Project Thunderbird rezoning requests', 'https://www.freedom969.com/local/city-commission-passes-project-thunderbird-rezoning-requests-in-special-meeting'], ['Enid News & Eagle — Enid natives announce data center, power project (2026-09-08)', 'https://www.enidnews.com/news/local_news/enid-natives-announce-local-data-center-power-generation-project/article_0465bc43-e183-4d3a-b602-9afd55ff300e.html']]],
         ['Operator / end customer', 'Not named', 'U', []],
